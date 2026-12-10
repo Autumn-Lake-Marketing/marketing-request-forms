@@ -28,7 +28,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: {
     default: "Marketing Request Forms",
-    template: "%s · Marketing Request Forms",
+    template: "Marketing Request Forms – %s",
   },
   description:
     "Internal hub for submitting requests to the Marketing team. Browse sections and open the right Asana form.",

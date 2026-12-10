@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAdminSession } from "@/lib/admin-gate";
@@ -9,6 +10,11 @@ import { deleteFormAction, updateFormAction } from "@/app/admin/actions";
 import styles from "@/components/admin/admin.module.css";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: PageProps<"/admin/forms/[id]">): Promise<Metadata> {
+  const form = await getFormById((await params).id);
+  return { title: form ? form.title : "Page Not Found" };
+}
 
 export default async function EditFormPage({ params }: PageProps<"/admin/forms/[id]">) {
   if (!(await isAdminSession())) return null;

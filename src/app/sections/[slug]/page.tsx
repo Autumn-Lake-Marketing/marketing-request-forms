@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSectionBySlug, listPublishedSections } from "@/lib/catalog/store";
+import { listPublishedSections } from "@/lib/catalog/store";
 import { FormCard } from "@/components/hub/FormCard";
 import { EmptyState } from "@/components/EmptyState";
 import { ArrowLeft, Document } from "@/components/Icons";
@@ -10,8 +10,9 @@ import styles from "@/components/hub/hub.module.css";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps<"/sections/[slug]">): Promise<Metadata> {
-  const section = await getSectionBySlug((await params).slug);
-  return { title: section ? section.name : "Section" };
+  const { slug } = await params;
+  const section = (await listPublishedSections()).find((s) => s.slug === slug);
+  return { title: section ? section.name : "Page Not Found" };
 }
 
 export default async function SectionPage({ params }: PageProps<"/sections/[slug]">) {
