@@ -7,7 +7,12 @@ import { Info } from "@/components/Icons";
 import { signOutAction } from "./actions";
 import styles from "@/components/admin/admin.module.css";
 
-export const metadata: Metadata = { title: "Admin" };
+export const metadata: Metadata = {
+  title: {
+    default: "Admin",
+    template: "Marketing Request Forms – %s",
+  },
+};
 
 export default async function AdminLayout({ children }: LayoutProps<"/admin">) {
   const gateEnabled = isGateEnabled();
