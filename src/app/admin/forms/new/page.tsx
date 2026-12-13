@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminSession } from "@/lib/admin-gate";
 import { listSections } from "@/lib/catalog/store";
@@ -8,6 +9,8 @@ import { createFormAction } from "@/app/admin/actions";
 import styles from "@/components/admin/admin.module.css";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Add an Asana form" };
 
 export default async function NewFormPage({ searchParams }: PageProps<"/admin/forms/new">) {
   if (!(await isAdminSession())) return null;

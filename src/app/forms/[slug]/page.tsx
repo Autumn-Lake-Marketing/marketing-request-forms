@@ -9,8 +9,12 @@ import styles from "@/components/hub/hub.module.css";
 export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: PageProps<"/forms/[slug]">): Promise<Metadata> {
-  const form = await getFormBySlug((await params).slug);
-  return { title: form ? form.title : "Form" };
+  const { slug } = await params;
+  const form = await getFormBySlug(slug);
+  if (!form || !form.active) return { title: "Page Not Found" };
+  const section = await getSectionById(form.sectionId);
+  if (!section || !section.visible) return { title: "Page Not Found" };
+  return { title: form.title };
 }
 
 export default async function FormPage({ params }: PageProps<"/forms/[slug]">) {

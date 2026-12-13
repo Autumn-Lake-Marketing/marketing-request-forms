@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { isAdminSession } from "@/lib/admin-gate";
 import { SectionEditor } from "@/components/admin/SectionEditor";
@@ -6,6 +7,8 @@ import { createSectionAction } from "@/app/admin/actions";
 import styles from "@/components/admin/admin.module.css";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = { title: "Add a section" };
 
 export default async function NewSectionPage() {
   if (!(await isAdminSession())) return null;

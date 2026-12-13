@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isAdminSession } from "@/lib/admin-gate";
@@ -9,6 +10,11 @@ import { deleteSectionAction, updateSectionAction } from "@/app/admin/actions";
 import styles from "@/components/admin/admin.module.css";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: PageProps<"/admin/sections/[id]">): Promise<Metadata> {
+  const section = await getSectionById((await params).id);
+  return { title: section ? section.name : "Page Not Found" };
+}
 
 export default async function EditSectionPage({ params }: PageProps<"/admin/sections/[id]">) {
   if (!(await isAdminSession())) return null;
